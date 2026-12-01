@@ -54,3 +54,4 @@ utiliser `claude/article-AAAA-MM-JJ`. La routine de publication cherche les deux
 - **2026-11-10** — publié creation-site-wordpress-dakar (8122ac9) : build OK, push OK ; vérification prod NON effectuée (proxy : 403 sur saibodanfakha.com) — à contrôler à la main
 - **2026-11-17** — publié site-web-restaurant-dakar (3ed53d6) : build OK, push OK ; vérification prod NON effectuée (réseau : code 000 sur saibodanfakha.com après 15 essais) — à contrôler à la main
 - **2026-11-24** — publié faire-creer-site-senegal-depuis-la-france (36433f0) : build OK, push OK ; vérification prod NON effectuée (réseau : code 000 sur saibodanfakha.com après 15 essais) — à contrôler à la main
+- **2026-12-01** — publié site-web-cabinet-medical-senegal (82e60c2) : build OK, push OK, statut Vercel du commit = success ; vérification prod NON effectuée (réseau : code 000 sur saibodanfakha.com après 15 essais) — à contrôler à la main
