@@ -1,0 +1,236 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const article = {
+	slug: "faire-creer-site-senegal-depuis-italie",
+	titre: "Faire créer son site au Sénégal depuis l'Italie",
+	extrait: "Vous vivez en Italie, votre projet est au Sénégal ? Faire créer votre site web à distance : étapes, paiement en euros, accès, langue et pièges à éviter.",
+	date: "2026-12-08",
+	tags: ["diaspora", "Italie", "création de site"],
+	tempsLecture: "8 min",
+};
+---
+
+<Layout
+	title={`${article.titre} — Saïbo Danfakha`}
+	description={article.extrait}
+	image="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=630&fit=crop&fm=jpg&q=80"
+	article={{ headline: article.titre, datePublished: article.date }}
+>
+	<article class="max-w-3xl mx-auto px-6 py-24 md:py-32">
+		<a href="/blog/" class="inline-flex items-center gap-2 text-sm text-sable-600 hover:text-noir-cafe transition-colors mb-12">
+			<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+				<line x1="19" y1="12" x2="5" y2="12"></line>
+				<polyline points="12 19 5 12 12 5"></polyline>
+			</svg>
+			Retour au blog
+		</a>
+
+		<header class="mb-12">
+			<div class="flex items-center gap-3 text-sm text-sable-600 mb-4">
+				<time datetime={article.date}>
+					{new Date(article.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+				</time>
+				<span>·</span>
+				<span>{article.tempsLecture} de lecture</span>
+			</div>
+
+			<h1 class="text-4xl md:text-5xl font-semibold leading-tight tracking-tight text-noir-cafe mb-6">
+				{article.titre}
+			</h1>
+
+			<div class="flex flex-wrap gap-2">
+				{article.tags.map((tag) => (
+					<span class="px-2.5 py-1 bg-terracotta/10 text-terracotta rounded-full text-xs">
+						#{tag}
+					</span>
+				))}
+			</div>
+		</header>
+
+		<figure class="mb-12 -mx-6 md:mx-0">
+			<img
+				src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=630&fit=crop&auto=format&q=80"
+				alt="Réseau de connexions lumineuses autour du globe — un projet mené entre l'Italie et le Sénégal"
+				loading="eager"
+				class="w-full aspect-[16/9] object-cover md:rounded-xl"
+			/>
+		</figure>
+
+				<div class="prose prose-lg prose-noir-cafe max-w-none">
+			<p class="text-xl text-sable-600 mb-8 leading-relaxed">
+				Vous vivez à Milan, à Brescia, à Bergame, à Turin ou à Rome. Votre projet, lui, est au Sénégal : un commerce à Touba, des appartements à louer à Dakar, une entreprise de transport à Thiès, une association de ressortissants. <strong>Faire créer un site web au Sénégal quand on fait partie de la diaspora en Italie, c'est tout à fait possible à distance, à condition de cadrer trois choses dès le départ : à qui parle le site, comment on travaille ensemble, et qui possède quoi.</strong>
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Depuis l'Italie, les projets au pays se montent souvent dans l'urgence, entre deux voyages, avec un cousin qui « connaît quelqu'un ». Le site finit par exister, mais personne ne sait qui a les codes, et le prestataire ne répond plus.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Cet article reprend la méthode que j'ai décrite pour <a href="/blog/faire-creer-site-senegal-depuis-la-france/" class="text-terracotta hover:underline">faire créer son site au Sénégal depuis la France</a>, et l'adapte à ce qui change quand on vit en Italie : la langue, le paiement, le calendrier. Elle vaut pour n'importe quel prestataire, y compris moi.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">D'abord : à qui parle votre site ?</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				C'est la question qui décide de tout le reste. Vivre en Italie ne veut pas dire que vos clients sont en Italie. Trois cas reviennent souvent :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Vos clients sont au Sénégal.</strong> Une boutique, un service, une location à Dakar ou à Saly. Le site parle aux Sénégalais : en français, prix en FCFA, contact par WhatsApp, paiement par Wave ou Orange Money. L'Italie n'apparaît presque pas.</li>
+				<li><strong>Vos clients sont la diaspora.</strong> Envoi de colis, gestion de biens au pays, suivi de chantier pour des familles qui construisent. Le site parle à des gens qui vivent en Italie, en France ou en Espagne et qui veulent faire confiance à quelqu'un sur place.</li>
+				<li><strong>Vous portez une association.</strong> Une association de ressortissants d'un village ou d'une région, avec des membres en Italie et des projets au pays : un forage, une école, un poste de santé. Le site sert à rendre compte et à rassembler.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Pour le dernier cas, j'ai une page dédiée : <a href="/site-web-association-diaspora/" class="text-terracotta hover:underline">site web pour association de la diaspora</a>. Pour les deux premiers, la méthode ci-dessous s'applique telle quelle.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Site web au Sénégal pour la diaspora en Italie : les étapes</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Un projet bien mené à distance suit toujours le même chemin. La distance ne change pas les étapes, elle oblige seulement à tout écrire.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">1. Un premier échange en visio</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Une demi-heure suffit pour comprendre le projet : qui sont vos clients, où ils sont, ce qu'ils doivent pouvoir faire sur le site (appeler, réserver, demander un devis, suivre un projet). Si vos horaires de travail sont chargés, un appel tôt le matin ou le dimanche se cale facilement. Ce qui compte, c'est que le prestataire pose des questions sur votre activité, pas seulement sur la technique.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">2. Un cadrage écrit, puis un devis</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Tout ce qui a été dit doit finir par écrit : les pages, les fonctions, ce que vous fournissez (textes, photos, logo), ce que le prestataire fournit, les délais et le prix. Ce document vous protège, et il protège aussi le prestataire. C'est lui qu'on relit quand quelqu'un n'est plus sûr de ce qui avait été convenu.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">3. Une version du site en ligne, avant la mise en ligne</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le site se construit sur une adresse provisoire. Vous l'ouvrez depuis votre téléphone à Milan, votre associé l'ouvre à Dakar, votre mère l'ouvre à Kaolack. Tout le monde voit le même site, au même moment. Vous faites vos remarques, et chaque correction se voit en ligne. Pas de captures d'écran qui circulent dans trois groupes WhatsApp différents.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">4. Un suivi régulier, à heure fixe</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le Sénégal vit à l'heure GMT toute l'année. L'Italie a une heure d'avance en hiver et deux heures en été. C'est peu, mais il faut le savoir : un « on s'appelle à 18 h » doit préciser de quelle heure on parle. Fixez un rythme, par exemple un point par semaine, et gardez un seul canal pour les échanges rapides (WhatsApp) et l'e-mail pour ce qui doit rester écrit (devis, validations, factures).
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">5. La mise en ligne et la prise en main</h3>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Une fois le site validé, il passe sur votre vrai nom de domaine. Le prestataire vous montre ensuite, en visio, comment modifier ce qui change souvent : un prix, une photo, un horaire, une actualité. Et il vous remet tous les accès par écrit.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Français, italien ou les deux ?</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				C'est la question propre à l'Italie. Vous parlez italien tous les jours, alors on est tenté de faire un site en italien, ou dans les deux langues.
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				La bonne réponse dépend de vos clients, pas de vous. Si vos clients sont au Sénégal, le site doit être en français : c'est la langue dans laquelle ils cherchent sur Google. Si vos clients sont des Sénégalais d'Italie, le français reste souvent la langue commune, et WhatsApp permet de répondre en wolof ou en pulaar. Une version italienne n'a de sens que si une part réelle de vos clients sont des Italiens.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Et une deuxième langue, ce n'est pas un bouton à ajouter : c'est un deuxième site à écrire, à relire et à tenir à jour. Une version mal traduite ou oubliée depuis deux ans fait plus de tort que pas de version du tout. Pour ma part, je rédige en français ; une version italienne doit être écrite par quelqu'un dont c'est la langue. J'ai détaillé ce choix dans l'article <a href="/blog/diaspora-site-bilingue/" class="text-terracotta hover:underline">site bilingue : parler à la diaspora sénégalaise</a>.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Payer depuis l'Italie, sans prendre de risque</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Bonne nouvelle : l'Italie est dans la zone euro, et le franc CFA est lié à l'euro par une parité fixe (1 euro = 655,957 FCFA). Le prix ne bouge donc pas au gré du change. Restent quelques règles simples :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Un devis écrit avant tout versement</strong>, avec le détail de ce qui est compris, et la devise choisie (euros ou FCFA).</li>
+				<li><strong>Un paiement par étapes</strong> : un acompte au démarrage, le reste à la validation ou à la mise en ligne. Jamais tout d'avance.</li>
+				<li><strong>Un moyen de paiement traçable</strong> : un virement ou un service de transfert qui laisse une preuve. Évitez l'argent confié à quelqu'un qui « rentre au pays la semaine prochaine ».</li>
+				<li><strong>Une facture pour chaque versement</strong>, même pour un petit montant.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Côté budget, chaque projet est chiffré sur devis : le prix dépend du nombre de pages, des fonctions et du contenu à produire, pas de la ville où vous vivez.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Qui possède quoi : le piège de la distance</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le site marche. Puis un jour, il faut changer un numéro de téléphone, et personne n'a les accès. C'est le problème le plus fréquent quand le propriétaire vit loin. Avant de payer, exigez que ces éléments soient <strong>à votre nom</strong> :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Le nom de domaine</strong> (.sn ou .com), enregistré avec votre nom et votre adresse e-mail.</li>
+				<li><strong>L'hébergement</strong> : un compte qui vous appartient, même si le prestataire le gère au quotidien.</li>
+				<li><strong>Les accès administrateur</strong> du site, et ceux de la fiche Google Business si elle est créée en même temps.</li>
+				<li><strong>Les fichiers</strong> : textes, photos, logo, et le code si le site est fait sur mesure.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Notez ces accès dans un endroit sûr, et donnez-en une copie à une personne de confiance au Sénégal. Si votre téléphone italien est perdu ou votre adresse e-mail bloquée, quelqu'un doit pouvoir reprendre la main.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Le contenu : profiter de vos séjours au pays</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Ce qui retarde le plus un projet de la diaspora, ce n'est pas le développement. Ce sont les textes et les photos. Le local, les appartements, le camion, le chantier : tout est au Sénégal, et vous êtes en Italie.
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Calez le projet sur votre calendrier.</strong> Si vous rentrez pour les vacances, lancez le site quelques semaines avant : vous ferez les photos et les dernières vérifications sur place.</li>
+				<li><strong>Désignez une personne sur place</strong> qui répond aux questions pratiques : horaires, adresse, tarifs pratiqués, repères pour trouver le lieu.</li>
+				<li><strong>Prenez de vraies photos.</strong> Un téléphone récent et la lumière du jour suffisent souvent. Les images de banque d'images ne rassurent personne.</li>
+				<li><strong>Pensez au téléphone avant tout.</strong> Vos clients au Sénégal ouvriront le site sur mobile, souvent en 4G. Un site léger, testé dans ces conditions, vaut mieux qu'un site chargé d'effets.</li>
+			</ul>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Les questions à poser avant de signer</h2>
+
+			<ol class="list-decimal pl-6 text-sable-600 mb-8 space-y-2">
+				<li>Avez-vous déjà livré des sites à des clients qui vivent à l'étranger ?</li>
+				<li>Puis-je suivre l'avancement sur une version en ligne ?</li>
+				<li>Le nom de domaine et l'hébergement seront-ils à mon nom ?</li>
+				<li>Le paiement se fait-il par étapes, avec une facture à chaque fois ?</li>
+				<li>En quelle langue sera le site, et qui écrit les textes ?</li>
+				<li>Le site sera-t-il testé sur téléphone, avec une connexion sénégalaise ?</li>
+				<li>Qui s'occupe du site après la mise en ligne ?</li>
+			</ol>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Comment je travaille avec la diaspora</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Je travaille depuis Kaolack, et je travaille déjà avec des clients au Canada et en Europe. La méthode est la même pour tous : un échange en visio, un cadrage écrit, une version du site en ligne que vous ouvrez où que vous soyez, un suivi par WhatsApp et e-mail, et la remise de tous les accès à votre nom à la fin.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Vivre au Sénégal me permet aussi de tester le site comme vos clients le verront : sur un téléphone courant, avec une connexion mobile locale. Pour en savoir plus, voyez la page <a href="/site-web-diaspora/" class="text-terracotta hover:underline">site web pour la diaspora sénégalaise</a>.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Ce qu'il faut retenir</h2>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Faire créer son site au Sénégal depuis l'Italie, c'est possible et c'est courant. Commencez par savoir à qui parle le site : cela décide de la langue, des prix affichés et des moyens de contact. Ensuite, tout se joue sur quatre points : un cadrage écrit, une version en ligne pour suivre l'avancement, un paiement par étapes, et un nom de domaine, un hébergement et des accès à votre nom. La distance n'est pas un problème. Le flou, si.
+			</p>
+
+			<hr class="my-12 border-sable-300" />
+
+			<div class="bg-terracotta/10 border border-terracotta/30 rounded-xl p-6">
+				<h3 class="text-lg font-semibold text-noir-cafe mb-3">
+					Vous êtes en Italie, votre projet est au Sénégal ?
+				</h3>
+				<p class="text-sable-600 mb-4">
+					Dites-moi dans quelle ville d'Italie vous êtes, où sont vos clients et ce que votre site doit faire. Je vous réponds avec une première piste concrète. Chaque projet est chiffré sur devis, en euros ou en FCFA.
+				</p>
+				<a href="/site-web-diaspora/" class="inline-flex items-center gap-2 bg-noir-cafe text-creme px-6 py-3 rounded-md font-medium hover:bg-terracotta transition-colors">
+					Un site pour la diaspora
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+						<line x1="5" y1="12" x2="19" y2="12"></line>
+						<polyline points="12 5 19 12 12 19"></polyline>
+					</svg>
+				</a>
+				<a href="/#contact" class="mt-3 inline-flex text-sm text-sable-600 hover:text-noir-cafe transition-colors">
+					Me contacter →
+				</a>
+			</div>
+		</div>
+	</article>
+</Layout>
