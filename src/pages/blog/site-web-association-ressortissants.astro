@@ -1,0 +1,258 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const article = {
+	slug: "site-web-association-ressortissants",
+	titre: "Site web pour association de ressortissants : le guide",
+	extrait: "Créer le site web d'une association de ressortissants : pages utiles, dons, transparence de la caisse, accès et rôles du bureau. Le guide, étape par étape.",
+	date: "2026-12-15",
+	tags: ["association", "diaspora", "création de site"],
+	tempsLecture: "8 min",
+};
+---
+
+<Layout
+	title={`${article.titre} — Saïbo Danfakha`}
+	description={article.extrait}
+	image="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop&fm=jpg&q=80"
+	article={{ headline: article.titre, datePublished: article.date }}
+>
+	<article class="max-w-3xl mx-auto px-6 py-24 md:py-32">
+		<a href="/blog/" class="inline-flex items-center gap-2 text-sm text-sable-600 hover:text-noir-cafe transition-colors mb-12">
+			<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+				<line x1="19" y1="12" x2="5" y2="12"></line>
+				<polyline points="12 19 5 12 12 5"></polyline>
+			</svg>
+			Retour au blog
+		</a>
+
+		<header class="mb-12">
+			<div class="flex items-center gap-3 text-sm text-sable-600 mb-4">
+				<time datetime={article.date}>
+					{new Date(article.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+				</time>
+				<span>·</span>
+				<span>{article.tempsLecture} de lecture</span>
+			</div>
+
+			<h1 class="text-4xl md:text-5xl font-semibold leading-tight tracking-tight text-noir-cafe mb-6">
+				{article.titre}
+			</h1>
+
+			<div class="flex flex-wrap gap-2">
+				{article.tags.map((tag) => (
+					<span class="px-2.5 py-1 bg-terracotta/10 text-terracotta rounded-full text-xs">
+						#{tag}
+					</span>
+				))}
+			</div>
+		</header>
+
+		<figure class="mb-12 -mx-6 md:mx-0">
+			<img
+				src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop&auto=format&q=80"
+				alt="Carnet et ordinateur sur un bureau — passer du cahier de l'association à un site"
+				loading="eager"
+				class="w-full aspect-[16/9] object-cover md:rounded-xl"
+			/>
+		</figure>
+
+		<div class="prose prose-lg prose-noir-cafe max-w-none">
+			<p class="text-xl text-sable-600 mb-8 leading-relaxed">
+				Une association de ressortissants vit souvent sur trois supports : un cahier tenu par le trésorier, un groupe WhatsApp où tout se mélange, et la mémoire de quelques membres du bureau. <strong>Un site web pour une association de ressortissants sert à sortir de ce flou : montrer ce que l'association fait au pays, rassurer ceux qui donnent, et donner à chaque membre la même information au même moment.</strong>
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Ce guide s'adresse aux bureaux d'associations de ressortissants d'un village, d'une commune ou d'une région du Sénégal, que les membres vivent à Dakar, en France, en Italie, en Espagne ou au Canada. Il dit ce que le site doit contenir, ce qu'il ne doit pas faire, et comment le monter sans créer de nouvelles disputes.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Il vaut pour n'importe quel prestataire, y compris moi.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Pourquoi un site web pour une association de ressortissants ?</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le groupe WhatsApp reste utile. C'est là qu'on discute, qu'on annonce une réunion, qu'on présente ses condoléances. Mais il a trois limites que tous les bureaux connaissent :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Rien ne se retrouve.</strong> Le compte rendu de la dernière assemblée est noyé sous des centaines de messages. Le nouveau membre arrivé en cours de route n'a rien vu.</li>
+				<li><strong>Rien n'est public.</strong> Un partenaire, une mairie ou un donateur qui ne fait pas partie du groupe ne voit rien de vos réalisations.</li>
+				<li><strong>Tout repose sur la confiance orale.</strong> « Où en est la caisse ? » reçoit une réponse différente selon qui répond. Même quand tout est fait honnêtement, le doute s'installe.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Le site ne remplace pas le groupe. Il devient la référence : l'endroit où l'information validée par le bureau est écrite une fois, et consultable par tous.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Deux besoins, deux outils</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Avant de parler de pages, il faut séparer deux choses que les bureaux mélangent souvent :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Le site public.</strong> Il présente l'association à tout le monde : qui vous êtes, ce que vous avez réalisé, comment aider. Tout le monde peut le lire, y compris Google.</li>
+				<li><strong>L'outil de gestion.</strong> Il sert au bureau et aux membres : liste des membres, cotisations, caisse, procès-verbaux. Il est privé, on y entre avec un identifiant.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				On peut commencer par l'un et ajouter l'autre plus tard. Beaucoup d'associations commencent par le site public, parce qu'il répond à un besoin immédiat : être visibles avant un projet ou une collecte. L'outil de gestion vient quand le cahier ne suffit plus.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Les pages du site public</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Un site d'association n'a pas besoin d'être grand. Il a besoin d'être à jour. Cinq pages suffisent dans la plupart des cas :
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">1. L'accueil : qui vous êtes, en une phrase</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le nom de l'association, le village ou la commune d'origine, et ce que vous faites. Par exemple : « Nous sommes les ressortissants de tel village, établis au Sénégal et à l'étranger. Nous finançons des projets d'eau, de santé et d'école au village. » Une photo du village ou d'une réalisation, sans foule et sans visage si vous n'avez pas l'accord des personnes.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">2. Les projets réalisés</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				C'est la page la plus importante. Pour chaque projet : ce qui a été fait, où, quand, et avec quelles contributions. Un forage, une salle de classe, un poste de santé, des fournitures scolaires. Des photos avant et après valent plus que de longs textes. Un donateur qui voit un projet terminé donne plus facilement pour le suivant.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">3. Le bureau et le fonctionnement</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Les fonctions du bureau (président, secrétaire, trésorier), les sections par pays ou par ville si vous en avez, et les grandes règles : qui peut adhérer, comment se décident les projets. Si l'association est déclarée, indiquez-le avec son récépissé ou son numéro. C'est un signe de sérieux pour les partenaires.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">4. Les actualités</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				L'assemblée générale, le lancement d'un projet, l'avancement d'un chantier. Une actualité tous les deux ou trois mois suffit. Un site dont la dernière nouvelle date de trois ans donne l'impression que l'association n'existe plus.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">5. Nous soutenir et nous contacter</h3>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Comment adhérer, comment donner, et qui contacter. Un bouton WhatsApp vers un numéro du bureau (pas un numéro personnel qui changera au prochain renouvellement), et une adresse e-mail au nom de l'association.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Les dons : simples pour le donateur, traçables pour le bureau</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Les donateurs d'une association de ressortissants sont partout. Celui qui est à Kaolack paie avec Wave ou Orange Money. Celle qui est à Lyon ou à Montréal préfère une carte bancaire ou un virement. Le site doit proposer le bon moyen à chacun, sans compliquer la vie du trésorier.
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Un compte au nom de l'association</strong>, jamais au nom d'un membre. C'est la première règle de transparence.</li>
+				<li><strong>Un message clair pour chaque collecte</strong> : le projet, l'objectif, la date de fin.</li>
+				<li><strong>Un retour aux donateurs</strong> : une actualité quand le projet avance, une autre quand il est terminé.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Le choix de la solution de paiement dépend de vos donateurs et du statut de l'association. On le fait ensemble au moment du cadrage, pas après.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">La caisse et les cotisations : l'outil de gestion</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Quand l'association grandit, la vraie source de tension, c'est l'argent. Qui est à jour ? Qui est en retard ? Combien reste-t-il après le dernier projet ? Un outil de gestion répond à ces questions de la même façon pour tout le monde.
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Pour l'association Nafadji, une association de ressortissants de la diaspora, j'ai construit ce type d'outil. Le bureau enregistre les versements, les dons, les dépenses, les réunions et leurs procès-verbaux. L'application calcule seule si chaque membre est à jour ou en retard. Chaque membre se connecte avec son nom et un code personnel, sans e-mail ni SMS, depuis son téléphone. Il voit sa situation et l'état de la caisse, mais ne peut rien modifier. Le détail est dans l'<a href="/etudes-de-cas/nafadji/" class="text-terracotta hover:underline">étude de cas Nafadji</a>.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Le principe à retenir, quel que soit l'outil : <strong>le bureau écrit, les membres consultent</strong>. Et un calcul fait par la machine ne se discute pas comme un chiffre annoncé de mémoire en réunion.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Les accès : le site appartient à l'association, pas à un membre</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Les bureaux changent. Le secrétaire qui a fait faire le site part, change de numéro, ou ne s'occupe plus de l'association. Si tout est à son nom, l'association perd son site. Avant de payer quoi que ce soit, exigez que ces éléments soient au nom de l'association :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Le nom de domaine</strong>, enregistré avec une adresse e-mail de l'association.</li>
+				<li><strong>L'hébergement</strong>, sur un compte de l'association.</li>
+				<li><strong>Les accès administrateur</strong>, connus d'au moins deux membres du bureau.</li>
+				<li><strong>Une fiche écrite</strong> qui liste tous les accès, remise au bureau et transmise à chaque passation.</li>
+			</ul>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Monter le projet avec un bureau dispersé</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le président est à Paris, le trésorier à Dakar, le secrétaire à Milan. C'est la situation normale d'une association de ressortissants. Quelques règles évitent que le projet s'enlise :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Un seul interlocuteur</strong> pour le prestataire, mandaté par le bureau. Les avis se donnent en interne, puis une seule personne transmet.</li>
+				<li><strong>Une validation en réunion</strong> : le cadrage et la version finale sont présentés au bureau, puis validés par écrit.</li>
+				<li><strong>Une version du site en ligne</strong> pendant le travail. Chacun l'ouvre sur son téléphone, où qu'il soit, et voit la même chose.</li>
+				<li><strong>Des textes et des photos rassemblés tôt.</strong> C'est ce qui retarde le plus un site d'association. Un membre au village peut prendre les photos des réalisations.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				La méthode de travail à distance est la même que pour un entrepreneur de la diaspora. Je l'ai détaillée dans l'article <a href="/blog/faire-creer-site-senegal-depuis-la-france/" class="text-terracotta hover:underline">faire créer son site au Sénégal depuis la France</a>.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Les erreurs à éviter</h2>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Publier les données des membres.</strong> Les noms, numéros et montants de cotisation de chacun n'ont rien à faire sur le site public. Ils vont dans l'outil privé, avec des accès par rôle.</li>
+				<li><strong>Faire un site trop lourd.</strong> Beaucoup de membres l'ouvriront au pays, sur un téléphone courant et une connexion mobile. Un site léger passe partout.</li>
+				<li><strong>Promettre plusieurs langues sans personne pour les tenir.</strong> Le français suffit dans la plupart des cas. Une deuxième langue, c'est un deuxième site à écrire et à mettre à jour.</li>
+				<li><strong>Oublier qui mettra le site à jour.</strong> Désignez la personne dès le départ, et demandez qu'elle soit formée à la livraison.</li>
+			</ul>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Les questions à poser avant de signer</h2>
+
+			<ol class="list-decimal pl-6 text-sable-600 mb-8 space-y-2">
+				<li>Avez-vous déjà travaillé pour une association, et pouvez-vous le montrer ?</li>
+				<li>Le nom de domaine et l'hébergement seront-ils au nom de l'association ?</li>
+				<li>Quelles données des membres seront visibles, et par qui ?</li>
+				<li>Quels moyens de don pour les donateurs au Sénégal et à l'étranger ?</li>
+				<li>Qui sera formé pour mettre à jour le site ?</li>
+				<li>Le paiement se fait-il par étapes, avec une facture au nom de l'association ?</li>
+			</ol>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Comment je travaille avec les associations</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Je travaille depuis Kaolack, avec des bureaux répartis entre le Sénégal et l'étranger. On commence par un échange en visio avec les membres du bureau qui le souhaitent, puis un cadrage écrit et un devis. Le site se construit sur une version en ligne que tout le bureau peut suivre. À la livraison, tous les accès sont remis au nom de l'association, et la personne chargée des mises à jour est accompagnée.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Chaque projet est chiffré sur devis : le prix dépend du nombre de pages, des fonctions (dons, espace membres, cotisations) et du contenu à produire. Pour voir ce que je propose, consultez la page <a href="/site-web-association-diaspora/" class="text-terracotta hover:underline">site web pour association de la diaspora</a>.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Ce qu'il faut retenir</h2>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Le site d'une association de ressortissants n'a pas besoin d'être grand. Il doit montrer les projets réalisés, dire clairement comment aider, et rester à jour. Quand l'argent devient un sujet de tension, un outil de gestion privé règle la question : le bureau écrit, les membres consultent. Et dans tous les cas, le domaine, l'hébergement et les accès appartiennent à l'association, pas à un membre du bureau.
+			</p>
+
+			<hr class="my-12 border-sable-300" />
+
+			<div class="bg-terracotta/10 border border-terracotta/30 rounded-xl p-6">
+				<h3 class="text-lg font-semibold text-noir-cafe mb-3">
+					Votre association a besoin d'un site ou d'un outil de gestion ?
+				</h3>
+				<p class="text-sable-600 mb-4">
+					Dites-moi qui vous êtes, combien de membres vous comptez et ce qui vous pose problème aujourd'hui. Je vous réponds avec une première piste concrète. Chaque projet est chiffré sur devis, en euros ou en FCFA.
+				</p>
+				<a href="/site-web-association-diaspora/" class="inline-flex items-center gap-2 bg-noir-cafe text-creme px-6 py-3 rounded-md font-medium hover:bg-terracotta transition-colors">
+					Un site pour votre association
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+						<line x1="5" y1="12" x2="19" y2="12"></line>
+						<polyline points="12 5 19 12 12 19"></polyline>
+					</svg>
+				</a>
+				<a href="/#contact" class="mt-3 inline-flex text-sm text-sable-600 hover:text-noir-cafe transition-colors">
+					Me contacter →
+				</a>
+			</div>
+		</div>
+	</article>
+</Layout>
