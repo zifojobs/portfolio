@@ -14,7 +14,7 @@ const article = {
 <Layout
 	title={`${article.titre} — Saïbo Danfakha`}
 	description={article.extrait}
-	image="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop&fm=jpg&q=80"
+	image="/blog/association-ressortissants.jpg"
 	article={{ headline: article.titre, datePublished: article.date }}
 >
 	<article class="max-w-3xl mx-auto px-6 py-24 md:py-32">
@@ -50,8 +50,10 @@ const article = {
 
 		<figure class="mb-12 -mx-6 md:mx-0">
 			<img
-				src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=630&fit=crop&auto=format&q=80"
-				alt="Carnet et ordinateur sur un bureau — passer du cahier de l'association à un site"
+				src="/blog/association-ressortissants.jpg"
+				width="1200"
+				height="675"
+				alt="Illustration : le cahier des cotisations de l’association et, à côté, un téléphone qui affiche le site avec les projets du village (forage, école, poste de santé)"
 				loading="eager"
 				class="w-full aspect-[16/9] object-cover md:rounded-xl"
 			/>
