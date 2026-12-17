@@ -1,0 +1,253 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const article = {
+	slug: "site-web-auto-ecole-senegal",
+	titre: "Site web pour auto-école au Sénégal : le guide",
+	extrait: "Site web d'auto-école au Sénégal : permis proposés, inscription, horaires, code, conduite et avis Google. Ce que la page doit contenir, point par point.",
+	date: "2026-12-22",
+	tags: ["auto-école", "Sénégal", "création de site"],
+	tempsLecture: "8 min",
+};
+---
+
+<Layout
+	title={`${article.titre} — Saïbo Danfakha`}
+	description={article.extrait}
+	image="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=630&fit=crop&fm=jpg&q=80"
+	article={{ headline: article.titre, datePublished: article.date }}
+>
+	<article class="max-w-3xl mx-auto px-6 py-24 md:py-32">
+		<a href="/blog/" class="inline-flex items-center gap-2 text-sm text-sable-600 hover:text-noir-cafe transition-colors mb-12">
+			<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+				<line x1="19" y1="12" x2="5" y2="12"></line>
+				<polyline points="12 19 5 12 12 5"></polyline>
+			</svg>
+			Retour au blog
+		</a>
+
+		<header class="mb-12">
+			<div class="flex items-center gap-3 text-sm text-sable-600 mb-4">
+				<time datetime={article.date}>
+					{new Date(article.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+				</time>
+				<span>·</span>
+				<span>{article.tempsLecture} de lecture</span>
+			</div>
+
+			<h1 class="text-4xl md:text-5xl font-semibold leading-tight tracking-tight text-noir-cafe mb-6">
+				{article.titre}
+			</h1>
+
+			<div class="flex flex-wrap gap-2">
+				{article.tags.map((tag) => (
+					<span class="px-2.5 py-1 bg-terracotta/10 text-terracotta rounded-full text-xs">
+						#{tag}
+					</span>
+				))}
+			</div>
+		</header>
+
+		<figure class="mb-12 -mx-6 md:mx-0">
+			<img
+				src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=630&fit=crop&auto=format&q=80"
+				alt="Bureau d'accueil moderne et épuré, prêt à recevoir les inscriptions"
+				loading="eager"
+				class="w-full aspect-[16/9] object-cover md:rounded-xl"
+			/>
+		</figure>
+
+		<div class="prose prose-lg prose-noir-cafe max-w-none">
+			<p class="text-xl text-sable-600 mb-8 leading-relaxed">
+				Un jeune de Thiès vient d'avoir son premier emploi. Il lui faut le permis. Il prend son téléphone et tape « auto-école Thiès » ou « permis de conduire Keur Massar ». Il comparera deux ou trois écoles, puis il appellera celle qui répond le plus clairement à ses questions. Un site web d'auto-école au Sénégal a donc un rôle simple : <strong>dire à l'élève quels permis vous préparez, comment se passe la formation, où vous êtes et comment s'inscrire.</strong>
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Une auto-école ne vend pas un produit qu'on emporte. Elle vend un parcours de plusieurs semaines, avec du code, de la conduite, un examen et beaucoup de questions. Le futur élève hésite souvent, et ses parents encore plus. Le site doit lever ces doutes avant même le premier appel.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Voici ce qu'il doit contenir, dans l'ordre d'importance. Que vous ayez une petite école de quartier à Pikine, plusieurs agences à Dakar ou une auto-école à Ziguinchor, la liste est la même. Seuls le nombre de pages et les fonctions changent.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Ce que cherche le futur élève</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le visiteur est presque toujours sur un téléphone. Il ne lit pas tout : il cherche quatre réponses.
+			</p>
+
+			<ol class="list-decimal pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Préparez-vous le permis dont j'ai besoin ?</strong> Moto, voiture, camion, transport de personnes.</li>
+				<li><strong>Comment se passe la formation ?</strong> Le code, la conduite, l'examen, la durée.</li>
+				<li><strong>Où êtes-vous, et à quelles heures ?</strong> L'adresse, les horaires du bureau et des cours.</li>
+				<li><strong>Comment m'inscrire ?</strong> Les documents, le paiement et la personne à contacter.</li>
+			</ol>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Si ces quatre réponses sont visibles dès l'accueil, votre site fait déjà l'essentiel. Le reste vient rassurer et faciliter.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">1. Les permis que vous préparez, un par un</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Une seule page « Nos formations » avec une liste de lettres ne suffit pas. Beaucoup d'élèves ne savent pas quelle catégorie de permis correspond à leur besoin. Faites une page ou un bloc par formation, avec :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-6 space-y-2">
+				<li><strong>Le nom courant et la catégorie officielle</strong> : « Permis voiture (catégorie B) », écrit en toutes lettres.</li>
+				<li><strong>À qui il s'adresse</strong> : premier permis, chauffeur professionnel, conducteur de moto Jakarta, transporteur.</li>
+				<li><strong>Les conditions à remplir</strong> : âge, permis déjà obtenu, visite médicale si elle est demandée. Vérifiez chaque condition auprès des services officiels avant de l'écrire, car les règles peuvent changer.</li>
+				<li><strong>Le déroulé</strong> : cours de code, leçons de conduite, examen.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Pour les formations professionnelles (poids lourd, transport en commun), un texte précis vaut mieux qu'un long discours. Les chauffeurs et les entreprises qui les envoient veulent des faits.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">2. Le parcours de formation, expliqué simplement</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				La peur la plus fréquente d'un futur élève est de ne pas savoir où il met les pieds. Expliquez le parcours en quelques étapes numérotées :
+			</p>
+
+			<ol class="list-decimal pl-6 text-sable-600 mb-6 space-y-2">
+				<li>L'inscription au bureau, avec les documents.</li>
+				<li>Les cours de code : en salle, à quelles heures, dans quelles langues.</li>
+				<li>L'examen du code.</li>
+				<li>Les leçons de conduite : sur quel véhicule, sur quel terrain, à quels moments de la journée.</li>
+				<li>L'examen de conduite et la remise du permis.</li>
+			</ol>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Ne promettez pas de délai que vous ne maîtrisez pas. Les dates d'examen ne dépendent pas toujours de vous. Écrivez plutôt : « La durée dépend de votre disponibilité et des dates d'examen. Nous vous donnons une estimation à l'inscription. » C'est honnête, et l'élève le comprend.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">3. L'inscription : ce qu'il faut apporter, et comment payer</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				La moitié des appels qu'un bureau d'auto-école reçoit portent sur les mêmes questions. Répondez-y sur le site, sur une page « S'inscrire » :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-6 space-y-2">
+				<li><strong>Les documents à apporter</strong> : pièce d'identité, photos, certificat médical s'il est demandé. Gardez la liste à jour.</li>
+				<li><strong>Les tarifs</strong>, si vous choisissez de les afficher. Un élève qui voit vos prix vient déjà décidé. Si vous préférez ne pas les publier, dites au moins ce qu'ils comprennent : code, nombre de leçons, frais d'examen.</li>
+				<li><strong>Le paiement</strong> : espèces, Wave, Orange Money, paiement en plusieurs fois si vous l'acceptez.</li>
+				<li><strong>Un bouton WhatsApp</strong> qui ouvre une conversation avec un message prérempli : « Bonjour, je souhaite m'inscrire au permis… ». L'élève n'a plus qu'à écrire son nom.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Pour les parents qui inscrivent un enfant, et pour les proches de la diaspora qui paient la formation d'un frère ou d'une nièce, ces informations claires évitent beaucoup d'allers-retours.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">4. Adresse, horaires et lieux de conduite</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Donnez l'adresse avec des repères : « en face de la station-service », « à côté du marché ». Ajoutez une carte Google Maps et un bouton « Itinéraire » qui ouvre l'application du téléphone.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Séparez bien deux types d'horaires : ceux du bureau (pour s'inscrire et payer) et ceux des cours de code. Si vous avez plusieurs agences, une page par agence, avec son adresse, son téléphone et ses horaires. Si les leçons de conduite démarrent d'un autre endroit que le bureau, dites-le clairement.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">5. Les véhicules et les moniteurs : rassurer sans exagérer</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				L'élève veut savoir sur quoi il va apprendre. Montrez vos véhicules : une photo nette de chaque voiture ou moto école, garée, propre, avec le panneau « Auto-école » visible. Indiquez s'ils ont une double commande, et la boîte de vitesses (manuelle ou automatique).
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Pour les moniteurs, demandez-leur leur accord avant de publier leur nom ou leur photo. Une phrase sur leur expérience et les langues qu'ils parlent (français, wolof, pulaar, sérère, diola…) compte souvent plus qu'un portrait. Évitez les promesses comme « 100 % de réussite » : sans chiffres vérifiables derrière, elles font fuir plus qu'elles n'attirent.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">6. Le code en ligne et le suivi des élèves : utile, mais pas obligatoire</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Certaines auto-écoles veulent aller plus loin que le site vitrine. Les besoins qui reviennent le plus souvent :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-6 space-y-2">
+				<li><strong>Des séries de questions de code</strong> que l'élève peut réviser sur son téléphone entre deux cours.</li>
+				<li><strong>Un planning des leçons de conduite</strong> que l'élève consulte, au lieu d'appeler pour connaître son prochain créneau.</li>
+				<li><strong>Un suivi interne</strong> : qui a payé quoi, qui a passé le code, qui est prêt pour l'examen. Beaucoup d'écoles tiennent encore ce suivi dans un cahier ou un fichier Excel.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Ces outils se construisent sur mesure, à partir de la façon dont votre bureau travaille déjà. J'explique la démarche sur la page <a href="/application-web-sur-mesure/" class="text-terracotta hover:underline">application web sur mesure</a>. Mais commencez par le site : un outil ne sert à rien si personne ne trouve l'école.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Être trouvé sur Google quand on cherche une auto-école</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Quand quelqu'un tape « auto-école Mbour » ou « permis moto Rufisque », Google affiche souvent d'abord une carte avec les écoles proches, puis les sites. Il faut donc soigner les deux :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-6 space-y-2">
+				<li><strong>Une fiche Google Business complète</strong> pour chaque agence : catégorie « Auto-école », horaires, photos des véhicules et du bureau, lien vers le site. Tout est expliqué dans le <a href="/blog/fiche-google-business-pme-dakar/" class="text-terracotta hover:underline">guide de la fiche Google Business pour une PME à Dakar</a>.</li>
+				<li><strong>Une page par permis</strong>, avec un titre clair : « Permis voiture à Thiès — code et conduite ».</li>
+				<li><strong>La ville et le quartier écrits dans le texte</strong>, pas seulement sur la carte.</li>
+				<li><strong>Les mêmes coordonnées partout</strong> : nom, adresse et téléphone identiques sur le site, la fiche Google, Facebook et les annuaires.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Les avis Google comptent beaucoup pour une auto-école, car les élèves se recommandent entre eux. Le bon moment pour demander un avis : le jour où l'élève obtient son permis. Répondez à chaque avis, poliment, même aux critiques. Pour aller plus loin sur la visibilité locale, lisez <a href="/blog/seo-local-senegal/" class="text-terracotta hover:underline">le référencement local au Sénégal</a>.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Un site web d'auto-école au Sénégal doit être rapide sur téléphone</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Vos futurs élèves sont souvent jeunes, toujours sur mobile, et pas toujours avec une bonne connexion ni beaucoup de crédit internet. Le site doit s'afficher vite, avec un texte lisible et des boutons faciles à toucher. Pour vérifier, tapez l'adresse de votre site dans l'outil gratuit PageSpeed Insights de Google et regardez le résultat « mobile ».
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Les causes habituelles d'un site lent sont connues : photos trop lourdes, vidéo qui se lance toute seule, thème chargé de fonctions inutiles. Elles se corrigent.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Ce qu'on peut laisser de côté</h2>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li>Les longs textes copiés sur l'histoire de l'automobile ou le Code de la route : ils n'aident pas l'élève à s'inscrire.</li>
+				<li>Les animations d'accueil qui font attendre avant d'afficher le numéro de téléphone.</li>
+				<li>Une rubrique « Actualités » que personne n'aura le temps de tenir à jour.</li>
+				<li>Le paiement en ligne ou le chat en direct, si personne au bureau ne peut les suivre.</li>
+			</ul>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">La liste à garder</h2>
+
+			<ol class="list-decimal pl-6 text-sable-600 mb-8 space-y-2">
+				<li>Les permis préparés, un par un, avec leurs conditions vérifiées.</li>
+				<li>Le parcours de formation en étapes simples, sans délai promis.</li>
+				<li>Une page « S'inscrire » : documents, paiement, bouton WhatsApp.</li>
+				<li>Adresse avec repères, carte, horaires du bureau et des cours.</li>
+				<li>Les véhicules en photo, les moniteurs présentés avec leur accord.</li>
+				<li>Une fiche Google Business par agence et les mêmes coordonnées partout.</li>
+				<li>Des avis demandés au bon moment, et des réponses à chaque avis.</li>
+				<li>Un site rapide et lisible sur téléphone.</li>
+			</ol>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Un site web d'auto-école au Sénégal n'a pas besoin d'être grand. Il doit répondre juste aux questions de l'élève, rassurer ses parents et rendre l'inscription facile. Le reste se joue au volant.
+			</p>
+
+			<hr class="my-12 border-sable-300" />
+
+			<div class="bg-terracotta/10 border border-terracotta/30 rounded-xl p-6">
+				<h3 class="text-lg font-semibold text-noir-cafe mb-3">
+					Votre auto-école est-elle facile à trouver ?
+				</h3>
+				<p class="text-sable-600 mb-4">
+					Envoyez-moi le lien de votre site, ou le nom de votre auto-école si vous n'avez pas encore de site. Je vous dis ce qui manque pour que les futurs élèves vous trouvent et s'inscrivent facilement. Chaque projet est chiffré sur devis.
+				</p>
+				<a href="/referencement-site-web-senegal/" class="inline-flex items-center gap-2 bg-noir-cafe text-creme px-6 py-3 rounded-md font-medium hover:bg-terracotta transition-colors">
+					Un site rapide et bien référencé
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+						<line x1="5" y1="12" x2="19" y2="12"></line>
+						<polyline points="12 5 19 12 12 19"></polyline>
+					</svg>
+				</a>
+				<a href="/#contact" class="mt-3 inline-flex text-sm text-sable-600 hover:text-noir-cafe transition-colors">
+					Me contacter →
+				</a>
+			</div>
+		</div>
+	</article>
+</Layout>
