@@ -3,6 +3,7 @@
 Voiture d'auto-école (panneau sur le toit, sans conducteur visible) sur une route avec cônes
 → téléphone qui affiche « Nos permis » et un bouton « S'inscrire ». Aucune personne.
 Sorties : public/blog/auto-ecole.jpg (1200×675) et public/blog/auto-ecole-carte.jpg (600×450).
+Aucune lettre de catégorie de permis (C/C1 non vérifiées dans le texte officiel, 17/12/2026).
 Usage : python social-photos/generate_auto_ecole_panorama.py
 """
 from pathlib import Path
@@ -74,9 +75,9 @@ h1{font-size:21px;color:#2A1810;font-weight:700}
 <div class="phone"><div class="screen"><div class="notch"></div>
  <div class="bar"><i style="width:40px;background:#C2410C"></i><i style="width:36px;background:#E8DFCB"></i></div>
  <h1>Nos permis</h1><div class="sub">code · conduite · examen</div>
- <div class="card"><div class="ic" style="background:#2F6F6F">A</div><div><div class="t">Moto</div><div class="s">scooter, Jakarta</div></div></div>
- <div class="card"><div class="ic" style="background:#C2410C">B</div><div><div class="t">Voiture</div><div class="s">premier permis</div></div></div>
- <div class="card"><div class="ic" style="background:#B5852A">C</div><div><div class="t">Poids lourd</div><div class="s">chauffeurs pros</div></div></div>
+ <div class="card"><div class="ic" style="background:#2F6F6F"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:static"><circle cx="6" cy="18" r="4"/><circle cx="20" cy="18" r="4"/><path d="M6 18 L11 11 L16 11 L20 18 M14 7 L17 7 L16 11"/></svg></div><div><div class="t">Moto</div><div class="s">deux-roues</div></div></div>
+ <div class="card"><div class="ic" style="background:#C2410C"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:static"><path d="M3 17 V13 L6 8 H18 L22 13 V17 Z"/><circle cx="8" cy="18" r="2" fill="#fff"/><circle cx="18" cy="18" r="2" fill="#fff"/></svg></div><div><div class="t">Voiture</div><div class="s">premier permis</div></div></div>
+ <div class="card"><div class="ic" style="background:#B5852A"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position:static"><path d="M2 6 H15 V17 H2 Z M15 10 H20 L24 14 V17 H15"/><circle cx="7" cy="19" r="2" fill="#fff"/><circle cx="19" cy="19" r="2" fill="#fff"/></svg></div><div><div class="t">Poids lourd</div><div class="s">chauffeurs pros</div></div></div>
  <div class="btn">S'inscrire</div>
 </div></div>
 </body></html>"""

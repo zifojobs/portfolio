@@ -31,6 +31,7 @@ utiliser `claude/article-AAAA-MM-JJ`. La routine de publication cherche les deux
    - **Aucun prix de Saïbo.** Les fourchettes du marché sont permises. « Chiffré sur devis ».
    - **Aucun client nommé** en dehors des études de cas déjà publiques (`src/pages/etudes-de-cas/`), et seulement avec ce que l'étude de cas dit déjà.
    - **Aucun chiffre inventé** (statistiques, études) : pas de source vérifiable ⇒ pas de chiffre.
+   - **Aucune supposition sur une règle officielle** (catégories de permis, lois, démarches, seuils) : si le texte officiel n'a pas pu être lu, on ne l'écrit pas — ni dans l'article, ni dans l'image, ni dans les posts. On renvoie le lecteur vers la source officielle.
    - Rien de religieux, rien sur la musique.
 5. **Les 3 posts** (`SEO/posts/AAAA-MM-JJ.md`) :
    - **Post 1 — mardi, LinkedIn + X** : l'idée de l'article en 5 lignes, une question finale, le lien. Version X ≤ 280 caractères.
@@ -59,3 +60,4 @@ utiliser `claude/article-AAAA-MM-JJ`. La routine de publication cherche les deux
 - **2026-12-08** — publié faire-creer-site-senegal-depuis-italie (7fc592e) : build OK, push OK, statut Vercel du commit = success ; vérification prod NON effectuée (réseau : code 000 sur saibodanfakha.com après 15 essais) — à contrôler à la main
 - **2026-12-15** — publié site-web-association-ressortissants (0674dc2) : build OK, push OK, statut Vercel du commit = success ; vérification prod NON effectuée (proxy : 403 sur saibodanfakha.com) — à contrôler à la main
 - **2026-12-17** — Règle image : toujours une illustration qui correspond à l'article (point 2 bis), demandé par Saïbo.
+- **2026-12-17** — Règle « aucune supposition sur une règle officielle » ajoutée (catégories de permis non vérifiables depuis le cloud : retirées de l'article du 22/12).
