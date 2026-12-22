@@ -61,3 +61,4 @@ utiliser `claude/article-AAAA-MM-JJ`. La routine de publication cherche les deux
 - **2026-12-15** — publié site-web-association-ressortissants (0674dc2) : build OK, push OK, statut Vercel du commit = success ; vérification prod NON effectuée (proxy : 403 sur saibodanfakha.com) — à contrôler à la main
 - **2026-12-17** — Règle image : toujours une illustration qui correspond à l'article (point 2 bis), demandé par Saïbo.
 - **2026-12-17** — Règle « aucune supposition sur une règle officielle » ajoutée (catégories de permis non vérifiables depuis le cloud : retirées de l'article du 22/12).
+- **2026-12-22** — publié site-web-auto-ecole-senegal (7c9798d) : build OK, push OK, statut Vercel du commit = success ; vérification prod NON effectuée (proxy : 403 sur saibodanfakha.com) — à contrôler à la main
