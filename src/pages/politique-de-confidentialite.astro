@@ -5,7 +5,7 @@ import Layout from "../layouts/Layout.astro";
 // Sert aussi de politique de référence pour les échanges WhatsApp (numéro professionnel).
 
 const EMAIL = "youmou@saibodanfakha.com";
-const derniereMaj = "18 juillet 2026";
+const derniereMaj = "27 décembre 2026";
 ---
 
 <Layout
@@ -38,6 +38,22 @@ const derniereMaj = "18 juillet 2026";
 					de collecte, ni cookie publicitaire. Vous pouvez le consulter sans fournir aucune
 					donnée personnelle. L'hébergeur (Vercel) génère des journaux techniques anonymes
 					(adresse IP, pages consultées) nécessaires au fonctionnement et à la sécurité du service.
+				</p>
+			</div>
+
+			<div>
+				<h2 class="text-2xl font-semibold text-noir-cafe mb-3">Mesure d'audience</h2>
+				<p class="mb-3">
+					Si vous l'acceptez, et seulement dans ce cas, ce site utilise Microsoft Clarity pour
+					comprendre comment il est utilisé : pages vues, clics, défilement, mouvements de souris,
+					sous forme de statistiques, de cartes de chaleur et d'enregistrements de visites. Clarity
+					dépose alors des cookies pour relier les pages d'une même visite et reconnaître un visiteur
+					qui revient. Microsoft reçoit ces données et peut les utiliser selon sa
+					<a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener" class="text-terracotta underline underline-offset-2">déclaration de confidentialité</a>.
+				</p>
+				<p>
+					Sans votre accord, rien n'est chargé. Vous pouvez changer d'avis à tout moment :
+					<button type="button" data-mesure-choix class="text-terracotta underline underline-offset-2 cursor-pointer">modifier mon choix</button>.
 				</p>
 			</div>
 
@@ -78,7 +94,7 @@ const derniereMaj = "18 juillet 2026";
 				<p>
 					Le site et les échanges s'appuient sur des services tiers qui appliquent leurs
 					propres politiques de confidentialité : Vercel (hébergement), WhatsApp / Meta
-					(messagerie), Calendly (prise de rendez-vous) et Google (e-mail, statistiques de
+					(messagerie), Calendly (prise de rendez-vous), Microsoft Clarity (mesure d'audience, avec votre accord) et Google (e-mail, statistiques de
 					recherche). Je ne leur transmets aucune donnée au-delà de ce qui est nécessaire
 					au fonctionnement de ces services.
 				</p>

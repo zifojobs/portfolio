@@ -6,6 +6,7 @@ import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import MesureAudience from "../components/MesureAudience.astro";
 
 interface Props {
 	title?: string;
@@ -158,6 +159,7 @@ const ogImageUrl = new URL(image, SITE_URL).toString();
 			<slot />
 		</main>
 		<Footer />
+		<MesureAudience />
 
 		<!-- Smooth scroll global (Lenis) + Observer animations au scroll -->
 		<script>

@@ -1,0 +1,107 @@
+---
+// Mesure d'audience Microsoft Clarity, chargée SEULEMENT après accord du visiteur.
+// Choix gardé dans localStorage ("mesure-audience" : oui | non). Tout élément
+// [data-mesure-choix] rouvre le bandeau (politique de confidentialité).
+const CLARITY_ID = "zzqh8k4hrm";
+---
+
+<section id="mesure-audience" class="mesure" aria-label="Mesure d'audience" data-clarity-id={CLARITY_ID} hidden>
+	<p>
+		J'aimerais voir comment ce site est utilisé (pages, clics, défilement) pour l'améliorer, avec Microsoft Clarity
+		et ses cookies. D'accord ? <a href="/politique-de-confidentialite/">En savoir plus</a>
+	</p>
+	<div class="mesure__choix">
+		<button type="button" data-reponse="non">Refuser</button>
+		<button type="button" data-reponse="oui">Accepter</button>
+	</div>
+</section>
+
+<script>
+	const CLE = "mesure-audience";
+	const bandeau = document.getElementById("mesure-audience");
+
+	const lire = () => {
+		try { return localStorage.getItem(CLE); } catch { return null; }
+	};
+	const ecrire = (v: string) => {
+		try { localStorage.setItem(CLE, v); } catch { /* stockage bloqué : le choix vaut pour cette page */ }
+	};
+
+	function chargerClarity(id: string) {
+		const w = window as any;
+		if (w.clarity) return;
+		w.clarity = function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+		w.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+		const s = document.createElement("script");
+		s.async = true;
+		s.src = "https://www.clarity.ms/tag/" + id;
+		document.head.appendChild(s);
+	}
+
+	function effacerCookies() {
+		const racine = location.hostname.replace(/^www\./, "");
+		for (const nom of ["_clck", "_clsk"]) {
+			for (const domaine of ["", `; domain=${location.hostname}`, `; domain=.${racine}`]) {
+				document.cookie = `${nom}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domaine}`;
+			}
+		}
+	}
+
+	if (bandeau) {
+		const id = bandeau.dataset.clarityId!;
+		const choix = lire();
+		if (choix === "oui") chargerClarity(id);
+		else if (choix !== "non") bandeau.hidden = false;
+
+		bandeau.querySelectorAll<HTMLButtonElement>("[data-reponse]").forEach((b) =>
+			b.addEventListener("click", () => {
+				const reponse = b.dataset.reponse!;
+				ecrire(reponse);
+				bandeau.hidden = true;
+				if (reponse === "oui") return chargerClarity(id);
+				effacerCookies();
+				// Clarity tournait déjà : seul un rechargement l'arrête vraiment.
+				if ((window as any).clarity) location.reload();
+			})
+		);
+		document.querySelectorAll("[data-mesure-choix]").forEach((el) =>
+			el.addEventListener("click", () => { bandeau.hidden = false; })
+		);
+	}
+</script>
+
+<style>
+	.mesure {
+		position: fixed;
+		left: 16px;
+		bottom: 16px;
+		z-index: 60;
+		width: min(400px, calc(100vw - 32px));
+		padding: 16px 18px;
+		border: 1px solid var(--color-sable-300);
+		border-radius: 14px;
+		background: var(--color-sable-100);
+		color: var(--color-sable-900);
+		font-size: 14px;
+		line-height: 1.5;
+		box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+	}
+	.mesure[hidden] { display: none; }
+	.mesure p { margin: 0 0 12px; }
+	.mesure a { text-decoration: underline; text-underline-offset: 2px; }
+	.mesure__choix { display: flex; gap: 10px; }
+	/* Deux boutons de même poids : refuser est aussi simple qu'accepter. */
+	.mesure button {
+		flex: 1;
+		min-height: 44px;
+		border: 1px solid var(--color-sable-600);
+		border-radius: 999px;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.mesure button:hover,
+	.mesure button:focus-visible { background: var(--color-sable-300); }
+</style>
