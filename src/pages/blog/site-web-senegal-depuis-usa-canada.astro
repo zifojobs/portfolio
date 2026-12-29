@@ -1,0 +1,241 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const article = {
+	slug: "site-web-senegal-depuis-usa-canada",
+	titre: "Site web au Sénégal depuis les USA ou le Canada",
+	extrait: "Vous vivez aux États-Unis ou au Canada, votre projet est au Sénégal ? Faire créer votre site à distance : décalage horaire, dollars, accès et langue.",
+	date: "2026-12-29",
+	tags: ["diaspora", "Canada", "États-Unis", "création de site"],
+	tempsLecture: "8 min",
+};
+---
+
+<Layout
+	title={`${article.titre} — Saïbo Danfakha`}
+	description={article.extrait}
+	image="/blog/diaspora-amerique.jpg"
+	article={{ headline: article.titre, datePublished: article.date }}
+>
+	<article class="max-w-3xl mx-auto px-6 py-24 md:py-32">
+		<a href="/blog/" class="inline-flex items-center gap-2 text-sm text-sable-600 hover:text-noir-cafe transition-colors mb-12">
+			<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+				<line x1="19" y1="12" x2="5" y2="12"></line>
+				<polyline points="12 19 5 12 12 5"></polyline>
+			</svg>
+			Retour au blog
+		</a>
+
+		<header class="mb-12">
+			<div class="flex items-center gap-3 text-sm text-sable-600 mb-4">
+				<time datetime={article.date}>
+					{new Date(article.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+				</time>
+				<span>·</span>
+				<span>{article.tempsLecture} de lecture</span>
+			</div>
+
+			<h1 class="text-4xl md:text-5xl font-semibold leading-tight tracking-tight text-noir-cafe mb-6">
+				{article.titre}
+			</h1>
+
+			<div class="flex flex-wrap gap-2">
+				{article.tags.map((tag) => (
+					<span class="px-2.5 py-1 bg-terracotta/10 text-terracotta rounded-full text-xs">
+						#{tag}
+					</span>
+				))}
+			</div>
+		</header>
+
+		<figure class="mb-12 -mx-6 md:mx-0">
+			<img
+				src="/blog/diaspora-amerique.jpg"
+				alt="Illustration : un trajet en pointillés de Montréal et New York jusqu'à Dakar, deux horloges décalées et un téléphone qui affiche le site en préparation"
+				loading="eager"
+				class="w-full aspect-[16/9] object-cover md:rounded-xl"
+			/>
+		</figure>
+
+		<div class="prose prose-lg prose-noir-cafe max-w-none">
+			<p class="text-xl text-sable-600 mb-8 leading-relaxed">
+				Vous vivez à New York, à Atlanta, à Montréal, à Ottawa ou à Toronto. Votre projet, lui, est au Sénégal : une quincaillerie à Touba, des appartements à louer à Dakar, une ferme près de Thiès, une association de ressortissants. <strong>Faire créer un site web au Sénégal quand on fait partie de la diaspora en Amérique du Nord, c'est tout à fait possible à distance. Il faut seulement cadrer, dès le départ, ce que l'océan et le décalage horaire compliquent : les horaires, la monnaie, la langue et les accès.</strong>
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Depuis l'Amérique, on rentre moins souvent au pays que depuis l'Europe. Le projet se pilote donc presque entièrement par téléphone. C'est là que les malentendus s'installent : un message envoyé le soir à Montréal arrive en pleine nuit à Dakar, un prix annoncé en dollars n'a plus la même valeur trois mois plus tard, et personne ne sait qui détient le nom de domaine.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Cet article reprend la méthode que j'ai décrite pour <a href="/blog/faire-creer-site-senegal-depuis-la-france/" class="text-terracotta hover:underline">faire créer son site au Sénégal depuis la France</a>, et l'adapte à ce qui change de l'autre côté de l'Atlantique. Elle vaut pour n'importe quel prestataire, y compris moi.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">D'abord : à qui parle votre site ?</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Vivre aux États-Unis ou au Canada ne veut pas dire que vos clients y sont. Trois cas reviennent souvent :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Vos clients sont au Sénégal.</strong> Un commerce, une location, un service à Dakar ou à Mbour. Le site parle aux Sénégalais : en français, prix en FCFA, contact par WhatsApp, paiement par Wave ou Orange Money. L'Amérique n'apparaît presque pas.</li>
+				<li><strong>Vos clients sont la diaspora.</strong> Envoi de colis, gestion de biens au pays, suivi de chantier pour des familles qui construisent à distance. Le site parle à des gens qui vivent loin et qui cherchent quelqu'un de fiable sur place.</li>
+				<li><strong>Vous portez une association.</strong> Des membres à New York, à Montréal ou à Cincinnati, et des projets au village : un forage, une école, une ambulance. Le site sert à rendre compte et à rassembler (voir la page <a href="/site-web-association-diaspora/" class="text-terracotta hover:underline">site web pour association de la diaspora</a>).</li>
+			</ul>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Site web au Sénégal pour la diaspora en Amérique : les étapes</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Un projet mené à distance suit toujours le même chemin. La distance ne change pas les étapes. Elle oblige seulement à tout écrire, et à bien choisir ses heures.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">1. Un premier échange en visio, au bon moment</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Une demi-heure suffit pour comprendre le projet : qui sont vos clients, où ils sont, ce qu'ils doivent pouvoir faire sur le site (appeler, réserver, demander un devis, suivre un chantier). Ce qui compte, c'est que le prestataire pose des questions sur votre activité, pas seulement sur la technique.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">2. Un cadrage écrit, puis un devis</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Tout ce qui a été dit doit finir par écrit : les pages, les fonctions, ce que vous fournissez (textes, photos, logo), les délais et le prix. Ce document protège les deux côtés.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">3. Une version du site en ligne, avant la mise en ligne</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le site se construit sur une adresse provisoire. Vous l'ouvrez depuis votre téléphone à Atlanta, votre frère l'ouvre à Dakar, votre gérant l'ouvre à Touba. Tout le monde voit le même site, au même moment. Vous laissez vos remarques quand vous avez le temps, et chaque correction se voit en ligne. Avec plusieurs heures d'écart, c'est ce qui évite d'attendre l'autre pour avancer.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">4. La mise en ligne et la prise en main</h3>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Une fois le site validé, il passe sur votre vrai nom de domaine. Le prestataire vous montre ensuite, en visio, comment modifier ce qui change souvent : un prix, une photo, un horaire, une actualité. Et il vous remet tous les accès par écrit.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Le décalage horaire : la vraie difficulté</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le Sénégal vit à l'heure GMT toute l'année, sans changement d'heure. La côte Est des États-Unis et du Canada (New York, Washington, Atlanta, Montréal, Toronto, Ottawa) a cinq heures de retard en hiver et quatre heures en été. Sur la côte Ouest (Los Angeles, Seattle, Vancouver), l'écart monte à huit heures en hiver et sept en été.
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Concrètement, quand il est 9 h à Montréal en hiver, il est 14 h à Dakar. Quand vous sortez du travail à 18 h à New York, il est déjà 23 h au Sénégal. Trois habitudes simples règlent presque tout :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Toujours préciser le fuseau.</strong> « On s'appelle à 10 h, heure de Dakar » ne laisse aucun doute. Un simple « à 10 h » en laisse un.</li>
+				<li><strong>Caler les visios le matin chez vous.</strong> Votre matinée tombe dans l'après-midi sénégalais : c'est le créneau où les deux côtés sont réveillés et disponibles. Le samedi matin marche bien aussi.</li>
+				<li><strong>Faire avancer le projet par écrit.</strong> Un seul canal pour les échanges rapides (WhatsApp), l'e-mail pour ce qui doit rester écrit. Vos remarques du soir sont traitées pendant votre nuit : vous voyez les corrections à votre réveil.</li>
+			</ul>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Payer en dollars, sans mauvaise surprise</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Pour la diaspora en France ou en Italie, le paiement est simple : le franc CFA est lié à l'euro par une parité fixe. Ce n'est pas le cas du dollar américain ni du dollar canadien. Leur valeur en FCFA monte et descend avec le marché des changes. Un montant converti aujourd'hui ne donnera pas le même chiffre dans trois mois.
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Fixez la devise dans le devis.</strong> Le prix est-il en FCFA, en euros ou en dollars ? Il doit être écrit noir sur blanc, pour que personne ne perde au change sans l'avoir prévu.</li>
+				<li><strong>Un paiement par étapes</strong> : un acompte au démarrage, le reste à la validation ou à la mise en ligne. Jamais tout d'avance.</li>
+				<li><strong>Un moyen de paiement traçable</strong> : un virement ou un service de transfert qui laisse une preuve. Regardez les frais et le taux appliqués avant d'envoyer. Évitez l'argent liquide confié à quelqu'un qui « rentre au pays le mois prochain ».</li>
+				<li><strong>Une facture pour chaque versement</strong>, même pour un petit montant.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Côté budget, chaque projet est chiffré sur devis : le prix dépend du nombre de pages, des fonctions et du contenu à produire, pas du pays où vous vivez.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Français, anglais ou les deux ?</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Au Québec, la question ne se pose presque pas : tout le monde vous lira en français. Aux États-Unis ou à Toronto, vous vivez en anglais, et on est tenté de faire un site en anglais, ou dans les deux langues.
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				La bonne réponse dépend de vos clients, pas de vous. Si vos clients sont au Sénégal, le site doit être en français : c'est la langue dans laquelle ils cherchent sur Google. Si vos clients sont des Sénégalais d'Amérique, le français reste souvent la langue commune, et WhatsApp permet de répondre en wolof ou en pulaar. Une version anglaise n'a de sens que si une part réelle de vos clients ne lit pas le français.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Et une deuxième langue, ce n'est pas un bouton à ajouter : c'est un deuxième site à écrire, à relire et à tenir à jour. Pour ma part, je rédige en français ; une version anglaise doit être écrite par quelqu'un dont c'est la langue. J'ai détaillé ce choix dans l'article <a href="/blog/diaspora-site-bilingue/" class="text-terracotta hover:underline">site bilingue : parler à la diaspora sénégalaise</a>.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Qui possède quoi : encore plus important de loin</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Plus vous êtes loin, plus il est difficile de récupérer un site dont vous n'avez pas les clés. Avant de payer, exigez que ces éléments soient <strong>à votre nom</strong> :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Le nom de domaine</strong> (.sn ou .com), enregistré avec votre nom et votre adresse e-mail.</li>
+				<li><strong>L'hébergement</strong> : un compte qui vous appartient, même si le prestataire le gère au quotidien.</li>
+				<li><strong>Les accès administrateur</strong> du site, et ceux de la fiche Google Business si elle est créée en même temps.</li>
+				<li><strong>Les fichiers</strong> : textes, photos, logo, et le code si le site est fait sur mesure.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Un détail compte de l'autre côté de l'Atlantique : la validation en deux étapes. Si elle passe par un numéro de téléphone, choisissez un numéro que vous garderez longtemps, et notez les codes de secours. Donnez aussi une copie des accès à une personne de confiance au Sénégal. Si vous changez de numéro ou perdez votre téléphone, quelqu'un doit pouvoir reprendre la main.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Le contenu : organiser ce qui est au pays</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Ce qui retarde le plus un projet de la diaspora, ce n'est pas le développement. Ce sont les textes et les photos. Le local, les appartements, le terrain : tout est au Sénégal, et vous êtes à des milliers de kilomètres.
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Désignez une personne sur place</strong> qui répond aux questions pratiques : horaires, adresse, repères pour trouver le lieu, tarifs pratiqués.</li>
+				<li><strong>Faites prendre les photos au Sénégal.</strong> Un téléphone récent et la lumière du jour suffisent souvent. Envoyez une liste précise de ce qu'il faut photographier, pièce par pièce, produit par produit.</li>
+				<li><strong>Pensez au téléphone avant tout.</strong> Vos clients au Sénégal ouvriront le site sur mobile, souvent en 4G. Ce qui s'affiche vite sur votre connexion à Toronto peut être lent à Kaolack. Le site doit être testé dans les conditions de vos clients.</li>
+			</ul>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Les questions à poser avant de signer</h2>
+
+			<ol class="list-decimal pl-6 text-sable-600 mb-8 space-y-2">
+				<li>Avez-vous déjà livré des sites à des clients en Amérique du Nord ?</li>
+				<li>À quelles heures êtes-vous joignable, et dans quel fuseau ?</li>
+				<li>Puis-je suivre l'avancement sur une version en ligne ?</li>
+				<li>Dans quelle devise est le devis, et le paiement se fait-il par étapes ?</li>
+				<li>Le nom de domaine et l'hébergement seront-ils à mon nom ?</li>
+				<li>Le site sera-t-il testé sur téléphone, avec une connexion sénégalaise ?</li>
+				<li>Qui s'occupe du site après la mise en ligne ?</li>
+			</ol>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Comment je travaille avec la diaspora</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Je travaille depuis Kaolack, et je travaille déjà avec des clients au Canada. Le décalage horaire fait partie de mon quotidien. La méthode est la même pour tous : un échange en visio, un cadrage écrit, une version du site en ligne que vous ouvrez où que vous soyez, un suivi par WhatsApp et e-mail, et la remise de tous les accès à votre nom à la fin.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Vivre au Sénégal me permet aussi de tester le site comme vos clients le verront : sur un téléphone courant, avec une connexion mobile locale. Pour en savoir plus, voyez la page <a href="/site-web-diaspora/" class="text-terracotta hover:underline">site web pour la diaspora sénégalaise</a>.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Ce qu'il faut retenir</h2>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Faire créer son site au Sénégal depuis les États-Unis ou le Canada, c'est possible et c'est courant. Commencez par savoir à qui parle le site : cela décide de la langue, des prix affichés et des moyens de contact. Ensuite, réglez ce que la distance complique : un fuseau précisé à chaque rendez-vous, une devise fixée dans le devis, une version en ligne pour avancer sans s'attendre, et un nom de domaine, un hébergement et des accès à votre nom. L'océan n'est pas un problème. Le flou, si.
+			</p>
+
+			<hr class="my-12 border-sable-300" />
+
+			<div class="bg-terracotta/10 border border-terracotta/30 rounded-xl p-6">
+				<h3 class="text-lg font-semibold text-noir-cafe mb-3">
+					Vous êtes aux États-Unis ou au Canada, votre projet est au Sénégal ?
+				</h3>
+				<p class="text-sable-600 mb-4">
+					Dites-moi dans quelle ville vous êtes, où sont vos clients et ce que votre site doit faire. Je vous réponds avec une première piste concrète, à une heure qui vous convient. Chaque projet est chiffré sur devis.
+				</p>
+				<a href="/site-web-diaspora/" class="inline-flex items-center gap-2 bg-noir-cafe text-creme px-6 py-3 rounded-md font-medium hover:bg-terracotta transition-colors">
+					Un site pour la diaspora
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+						<line x1="5" y1="12" x2="19" y2="12"></line>
+						<polyline points="12 5 19 12 12 19"></polyline>
+					</svg>
+				</a>
+				<a href="/#contact" class="mt-3 inline-flex text-sm text-sable-600 hover:text-noir-cafe transition-colors">
+					Me contacter →
+				</a>
+			</div>
+		</div>
+	</article>
+</Layout>
