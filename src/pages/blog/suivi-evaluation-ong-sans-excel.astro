@@ -1,0 +1,225 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const article = {
+	slug: "suivi-evaluation-ong-sans-excel",
+	titre: "Logiciel de suivi-évaluation ONG : sortir d'Excel",
+	extrait: "Vos indicateurs d'ONG vivent dans dix classeurs Excel ? Ce qu'un logiciel de suivi-évaluation doit faire, et comment y passer sans perdre une ligne.",
+	date: "2027-01-05",
+	tags: ["ONG", "suivi-évaluation", "application sur mesure", "Excel"],
+	tempsLecture: "8 min",
+};
+---
+
+<Layout
+	title={`${article.titre} — Saïbo Danfakha`}
+	description={article.extrait}
+	image="/blog/suivi-evaluation-ong.jpg"
+	article={{ headline: article.titre, datePublished: article.date }}
+>
+	<article class="max-w-3xl mx-auto px-6 py-24 md:py-32">
+		<a href="/blog/" class="inline-flex items-center gap-2 text-sm text-sable-600 hover:text-noir-cafe transition-colors mb-12">
+			<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+				<line x1="19" y1="12" x2="5" y2="12"></line>
+				<polyline points="12 19 5 12 12 5"></polyline>
+			</svg>
+			Retour au blog
+		</a>
+
+		<header class="mb-12">
+			<div class="flex items-center gap-3 text-sm text-sable-600 mb-4">
+				<time datetime={article.date}>
+					{new Date(article.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+				</time>
+				<span>·</span>
+				<span>{article.tempsLecture} de lecture</span>
+			</div>
+
+			<h1 class="text-4xl md:text-5xl font-semibold leading-tight tracking-tight text-noir-cafe mb-6">
+				{article.titre}
+			</h1>
+
+			<div class="flex flex-wrap gap-2">
+				{article.tags.map((tag) => (
+					<span class="px-2.5 py-1 bg-terracotta/10 text-terracotta rounded-full text-xs">
+						#{tag}
+					</span>
+				))}
+			</div>
+		</header>
+
+		<figure class="mb-12 -mx-6 md:mx-0">
+			<img
+				src="/blog/suivi-evaluation-ong.jpg"
+				alt="Illustration : trois classeurs Excel empilés, nommés v2, v3 final et v3 final (2), et une flèche vers un ordinateur portable qui affiche un tableau de suivi et un bouton Rapport bailleur"
+				loading="eager"
+				class="w-full aspect-[16/9] object-cover md:rounded-xl"
+			/>
+		</figure>
+
+		<div class="prose prose-lg prose-noir-cafe max-w-none">
+			<p class="text-xl text-sable-600 mb-8 leading-relaxed">
+				Un projet d'ONG à Saint-Louis, à Kolda ou à Kaolack. Des animateurs dans plusieurs communes, un chargé de suivi-évaluation au bureau, un bailleur qui attend son rapport à date fixe. Et au milieu, des classeurs Excel : un par zone, un par trimestre, un par personne. <strong>Un logiciel de suivi-évaluation pour ONG ne sert pas à faire « moderne ». Il sert à une chose : qu'une donnée soit saisie une seule fois, au bon endroit, et que les indicateurs et le rapport en sortent sans recopie.</strong>
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Excel n'est pas le problème. C'est un très bon outil pour calculer, explorer, préparer un tableau. Le problème commence quand Excel devient la base de données d'un projet entier, partagée entre des personnes et des communes différentes.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Cet article décrit les signes qui montrent qu'il est temps d'en sortir, ce qu'un outil de suivi doit vraiment faire, et comment y passer sans perdre une ligne de l'historique.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Quand Excel ne suffit plus : cinq signes</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Si vous reconnaissez deux ou trois de ces situations, votre suivi repose déjà sur la mémoire de quelques personnes plus que sur vos fichiers.
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Plusieurs versions du même fichier.</strong> « v3 final », « v3 final (2) », « v3 corrigé Awa ». Personne ne sait plus laquelle fait foi.</li>
+				<li><strong>Les totaux ne tombent jamais juste.</strong> La somme des communes ne donne pas le total du programme, et il faut une demi-journée pour comprendre pourquoi.</li>
+				<li><strong>Le rapport bailleur se reconstruit à la main.</strong> À chaque échéance, on recopie des chiffres d'un classeur vers un tableau Word, ligne par ligne.</li>
+				<li><strong>Les indicateurs sont saisis, pas calculés.</strong> Un taux tapé à la main finit toujours par ne plus correspondre aux chiffres dont il est censé venir.</li>
+				<li><strong>Tout le monde voit tout.</strong> Un fichier envoyé par WhatsApp ou par e-mail contient les noms, les téléphones et parfois les pièces d'identité de tous les bénéficiaires, de toutes les zones.</li>
+			</ul>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Ce qu'un logiciel de suivi-évaluation pour ONG doit faire</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Un bon outil de suivi n'est pas celui qui a le plus de fonctions. C'est celui que votre équipe utilise vraiment, chaque semaine, à la place du classeur. Six choses comptent.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">1. Un registre unique</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Chaque bénéficiaire, chaque groupe, chaque activité existe à un seul endroit. Une correction faite une fois vaut pour tout le monde. C'est la promesse de base : sans elle, l'outil n'est qu'un classeur de plus.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">2. Une saisie contrôlée</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				L'outil refuse ce qu'Excel accepte sans rien dire : un doublon, un numéro de téléphone hors format, une date dans le mauvais mois, une commune mal orthographiée. L'erreur est arrêtée au moment de la saisie, pas trois mois plus tard pendant la consolidation.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">3. Des indicateurs calculés</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Les totaux, les taux et les cumuls se calculent à partir de ce qui a été saisi, par zone et par période, selon les définitions de votre cadre de résultats. Personne ne les tape. Ils ne peuvent donc pas diverger de leur source.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">4. Un accès selon le rôle</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Un animateur de commune voit sa commune. La coordination voit tout. Le bailleur, s'il a un accès, voit des chiffres agrégés, pas des noms. Cette règle doit être tenue par la base de données elle-même, pas seulement par l'écran : c'est la seule façon de protéger vraiment des données de bénéficiaires.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">5. Le rapport au format du bailleur</h3>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Les tableaux du rapport se remplissent seuls, dans la trame exacte demandée. Les parties d'analyse, elles, restent écrites par l'équipe : difficultés, leçons apprises, perspectives. L'outil rend le temps de la recopie pour qu'il serve à l'analyse.
+			</p>
+
+			<h3 class="text-xl font-semibold text-noir-cafe mt-8 mb-3">6. Une trace de tout</h3>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Qui a saisi quoi, et quand. Rien ne s'efface : un enregistrement erroné s'annule avec un motif, il ne disparaît pas. Le jour où un auditeur pose une question, la réponse est dans le journal, pas dans la mémoire de quelqu'un qui a quitté le projet.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Ces six points ne demandent pas un logiciel énorme. Ils demandent un outil qui part de votre façon de travailler : vos fiches, vos zones, vos indicateurs, votre bailleur. C'est le principe d'une <a href="/application-web-sur-mesure/" class="text-terracotta hover:underline">application web sur mesure</a> : l'outil s'adapte à l'équipe, pas l'inverse. Et quand un logiciel existant couvre déjà votre besoin, mieux vaut le savoir avant de construire quoi que ce soit.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Pensé pour le terrain sénégalais</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Un outil conçu pour un bureau climatisé à Dakar peut échouer à Podor ou à Sédhiou. Trois contraintes doivent être posées dès le départ :
+			</p>
+
+			<ul class="list-disc pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Une connexion faible.</strong> Les écrans doivent rester légers et rapides, même en 3G ou 4G instable. Un outil plus lent que le classeur sera abandonné.</li>
+				<li><strong>Le téléphone autant que l'ordinateur.</strong> Beaucoup d'agents de terrain n'ont qu'un smartphone. La saisie doit être confortable sur un petit écran.</li>
+				<li><strong>Des utilisateurs dont ce n'est pas le métier.</strong> Les mots de l'outil doivent être ceux de l'équipe : « groupement », « séance », « visite à domicile », pas un jargon de logiciel traduit de l'anglais.</li>
+			</ul>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Et les données de bénéficiaires sont des données personnelles. Au Sénégal, c'est la Commission de protection des données personnelles (CDP) qui encadre leur traitement. Avant de lancer l'outil, vérifiez vos obligations directement auprès d'elle ou sur son site officiel.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Passer d'Excel à un outil sans perdre l'historique</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Vos classeurs ne sont pas à jeter. Ils contiennent des années de travail de terrain. Le passage se fait en quatre étapes.
+			</p>
+
+			<ol class="list-decimal pl-6 text-sable-600 mb-8 space-y-2">
+				<li><strong>Faire l'inventaire.</strong> Lister tous les fichiers, qui les tient, ce qu'ils contiennent, et quel tableau du rapport ils alimentent.</li>
+				<li><strong>Écrire les définitions.</strong> Pour chaque indicateur : d'où vient-il, comment se calcule-t-il, à quelle période se rapporte-t-il. C'est souvent là qu'on découvre que deux communes ne comptaient pas la même chose.</li>
+				<li><strong>Importer en vérifiant.</strong> Les anciennes données sont reprises dans l'outil, et chaque total importé est comparé au total du classeur d'origine. Les doublons et les codes contradictoires sont signalés, pas cachés.</li>
+				<li><strong>Former, puis arrêter le classeur.</strong> Une courte formation par profil, un guide dans l'outil, et une date à partir de laquelle on ne saisit plus dans Excel. Garder les deux en parallèle trop longtemps recrée le problème de départ.</li>
+			</ol>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Un exemple : le Consortium Dëkkandoo à Saint-Louis</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Le Consortium Dëkkandoo intervient dans les six communes du département de Saint-Louis. Ses données existaient déjà, collectées avec soin depuis des années, mais réparties dans des classeurs séparés, avec deux systèmes de codification différents.
+			</p>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				L'outil que j'ai construit réunit 229 groupes d'épargne dans un registre unique. Chaque point focal de commune ne voit que sa commune, et cette règle est appliquée par la base de données. Les indicateurs se calculent à la lecture. Le rapport semestriel sort avec ses treize tableaux déjà remplis, et chaque écriture est journalisée avec son auteur.
+			</p>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Le détail du projet est dans l'<a href="/etudes-de-cas/consortium-dekkandoo/" class="text-terracotta hover:underline">étude de cas du Consortium Dëkkandoo</a>.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Les questions à poser avant de choisir un outil</h2>
+
+			<p class="text-sable-600 mb-6 leading-relaxed">
+				Que vous choisissiez un logiciel existant ou un outil construit pour vous, posez ces questions. Elles valent pour n'importe quel prestataire, y compris moi.
+			</p>
+
+			<ol class="list-decimal pl-6 text-sable-600 mb-8 space-y-2">
+				<li>L'outil reprend-il nos indicateurs et nos mots, ou devons-nous nous adapter aux siens ?</li>
+				<li>Comment nos classeurs actuels seront-ils importés, et qui vérifie les totaux ?</li>
+				<li>Un agent de commune peut-il voir les données d'une autre commune ?</li>
+				<li>Le rapport sort-il au format exact de notre bailleur ?</li>
+				<li>L'outil fonctionne-t-il sur téléphone, avec une connexion faible ?</li>
+				<li>Où sont hébergées les données, et à quelle fréquence sont-elles sauvegardées ?</li>
+				<li>Pouvons-nous créer et fermer les comptes nous-mêmes, sans appeler le prestataire ?</li>
+				<li>Qui s'occupe de l'outil après la livraison, et pour quel coût sur la durée ?</li>
+			</ol>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Pour cadrer votre besoin avant le premier rendez-vous, les <a href="/blog/brief-client-10-questions/" class="text-terracotta hover:underline">10 questions du brief client</a> s'appliquent aussi à un outil de suivi.
+			</p>
+
+			<h2 class="text-2xl font-semibold text-noir-cafe mt-12 mb-4">Ce qu'il faut retenir</h2>
+
+			<p class="text-sable-600 mb-8 leading-relaxed">
+				Un projet d'ONG ne manque presque jamais de données. Il manque de temps pour les recopier, les vérifier et les consolider. Un logiciel de suivi-évaluation règle cela à la source : un registre unique, une saisie contrôlée, des indicateurs calculés, un accès selon le rôle, un rapport qui sort au format du bailleur et une trace de chaque modification. Partez de vos classeurs, écrivez vos définitions, importez en vérifiant chaque total. Et choisissez un outil que votre équipe de terrain trouvera plus simple qu'Excel, pas plus impressionnant.
+			</p>
+
+			<hr class="my-12 border-sable-300" />
+
+			<div class="bg-terracotta/10 border border-terracotta/30 rounded-xl p-6">
+				<h3 class="text-lg font-semibold text-noir-cafe mb-3">
+					Votre suivi tient dans des classeurs Excel ?
+				</h3>
+				<p class="text-sable-600 mb-4">
+					Montrez-moi vos fichiers : ce que l'équipe saisit, qui le lit et ce que votre bailleur demande. Je vous réponds avec une première piste concrète. Chaque projet est chiffré sur devis.
+				</p>
+				<a href="/application-web-sur-mesure/" class="inline-flex items-center gap-2 bg-noir-cafe text-creme px-6 py-3 rounded-md font-medium hover:bg-terracotta transition-colors">
+					Un outil de suivi sur mesure
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+						<line x1="5" y1="12" x2="19" y2="12"></line>
+						<polyline points="12 5 19 12 12 19"></polyline>
+					</svg>
+				</a>
+				<a href="/#contact" class="mt-3 inline-flex text-sm text-sable-600 hover:text-noir-cafe transition-colors">
+					Me contacter →
+				</a>
+			</div>
+		</div>
+	</article>
+</Layout>
