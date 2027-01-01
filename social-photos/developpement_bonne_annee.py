@@ -12,6 +12,11 @@ z = next(iter(ch["ViewLayer.Depth"].values())).pixels.astype(np.float32).squeeze
 H, W = z.shape; k = W / 1080; sx, sy = (540 - 1080 * .1024) * k, (HZ - 86.8) * k
 lin = lambda h: np.array([(int(h[i:i+2], 16) / 255) ** 2.2 for i in (1, 3, 5)], np.float32)
 yy, xx = np.mgrid[:H, :W].astype(np.float32); r = np.hypot(xx - sx, yy - sy) / k
+# cristaux à l'ombre au pied du premier 2 : on les ramène au blanc rosé du sel (sinon tache brune)
+for px, py, rx, ry in ((130, 66, 40, 52), (291, 66, 22, 44)):
+    m = np.clip(1.6 - np.hypot((xx / k - px) / rx, (yy / k - HZ - py) / ry) * 1.6, 0, 1) * np.clip((c[..., 0] / np.maximum(c[..., 2], 1e-4) - 1.5) * 2, 0, 1) * (z < 11.5)
+    m = gaussian_filter(m, 1.0 * k)[..., None]; L0 = (c @ np.array([.2126, .7152, .0722], np.float32))[..., None]
+    c = c * (1 - m) + np.array([1.14, .97, .98], np.float32) * (L0 * 1.5 + .13) * m
 # brume de distance, dorée côté soleil
 far = np.clip(z, 0, 1e5); T = np.exp(-np.maximum(far - 14, 0) / 75)[..., None]; T = .30 + .70 * T; T = np.where((z > 2000)[..., None], 1, T)
 T = gaussian_filter(T[..., 0], .7 * k)[..., None]

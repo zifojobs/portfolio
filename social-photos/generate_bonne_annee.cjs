@@ -17,7 +17,7 @@ const html = (f) => `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <style>*{margin:0;box-sizing:border-box}body{width:1080px;height:${f.h}px;overflow:hidden;position:relative;background:#120E14;text-align:center;color:#FEF3E2}
 body>*{position:absolute;left:0;width:1080px}
 img,.fx{top:0;height:${f.h}px}
-.shade{background:linear-gradient(transparent ${f.msg - 120}px,rgba(20,9,14,.58) ${f.msg + 10}px,rgba(16,8,12,.74) ${f.url}px,rgba(14,7,11,.8))}
+.shade{mix-blend-mode:multiply;background:linear-gradient(#fff ${f.msg - 130}px,#7d5450 ${f.msg + 5}px,#4f3538 ${f.msg + 90}px,#46303a)}
 h1{top:${f.title}px;font:400 ${f.t}px/1 Fraunces,serif;font-variation-settings:"opsz" 144;letter-spacing:-.025em;text-shadow:0 2px 50px rgba(50,14,30,.45)}
 p{font:400 ${f.m}px/1.45 Inter,sans-serif;top:${f.msg}px;color:#F0E2CC}b{font-weight:600;color:#FFF6E8}
 .u{top:${f.url}px;font:500 32px/1 Inter,sans-serif;color:#FFB27A}
