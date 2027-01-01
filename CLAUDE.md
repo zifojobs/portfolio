@@ -47,6 +47,9 @@ sur mesure. Détail courant = hub.
 - **Style de référence validé** : « dark warm + halos colorés » **dans le design system**
   du site. `generate_article7.py` = gabarit à réutiliser/dupliquer pour les prochains.
 - **Images de blog** : pas de personnes / visages / mains (objets, espaces, graphiques).
+- **Vœux 2027** (`social-photos/bonne-annee-2027/`, carré + statut) : scène 3D Blender « Le sel de Kaolack ».
+  Chaîne : `ciel_` → `scene_` → `developpement_bonne_annee.py` → `generate_bonne_annee.cjs` (texte). Pour changer
+  seulement le texte, relancer le dernier script. Signature = adresse du site seule, sans le nom (choix de Saïbo).
 
 ## Page /arabe
 
