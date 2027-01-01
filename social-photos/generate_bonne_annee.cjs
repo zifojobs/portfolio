@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 const OUT = path.join(__dirname, 'bonne-annee-2027');
 
 const FORMATS = [
-  { name: 'bonne-annee-2027-carre-1080x1080.png', h: 1080, title: 212, horizon: 590, msg: 800, foot: 1006, t: 112, m: 38 },
+  { name: 'bonne-annee-2027-carre-1080x1080.png', h: 1080, title: 212, horizon: 590, msg: 786, foot: 978, t: 112, m: 38 },
   { name: 'bonne-annee-2027-statut-1080x1920.png', h: 1920, title: 560, horizon: 1000, msg: 1290, foot: 1580, t: 124, m: 44 },
 ];
 
@@ -35,6 +35,7 @@ const html = (f) => `<!doctype html><html lang="fr"><head><meta charset="utf-8">
  <text x="540" y="${f.msg + f.m * 1.45}" font-weight="400" fill="#E3D6C1">Je vous souhaite la santé, la paix</text>
  <text x="540" y="${f.msg + f.m * 2.9}" font-weight="400" fill="#E3D6C1">et de beaux projets.</text></g>
 <text class="s" x="540" y="${f.foot}" text-anchor="middle" font-size="34" font-weight="600" fill="#E8915F">Saïbo Danfakha</text>
+<text class="i" x="540" y="${f.foot + 44}" text-anchor="middle" font-size="28" font-weight="500" fill="#E3D6C1">saibodanfakha.com</text>
 </svg>
 <script>
 const layout = (hz) => {
